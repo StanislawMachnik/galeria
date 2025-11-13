@@ -5,118 +5,99 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:orientation="vertical"
-    android:background="#00796B">
+    tools:context=".MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="#f5f5dc"
+        tools:context=".Mainactivity">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Galeria"
-            android:textColor="@color/white"
-            android:background="#004C40"
-            android:textSize="30dp"
-            />
+            android:layout_margin="8dp"
+            android:background="#a52a2a"
+            android:text="Gra w kości Autor:000000000"
+            android:textSize="25sp"
+            android:textColor="@color/white" />
 
-        <ImageView
-            android:id="@+id/zdj"
-            android:layout_width="match_parent"
+        <Button
+            android:id="@+id/button"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/kot1"
+            android:layout_margin="8dp"
+            android:backgroundTint="#d2691e"
+            android:text="RZUĆ KOŚĆMI" />
 
-            android:adjustViewBounds="true"/>
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@color/white"
             android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/prev"
+            <ImageView
+                android:id="@+id/imageView"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="#004C40"
-                android:text="Prev"
-                app:cornerRadius="0dp" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
                 android:layout_weight="1"
-                android:text=""
-                />
+                app:srcCompat="@drawable/question" />
 
-            <Button
-                android:id="@+id/next"
+            <ImageView
+                android:id="@+id/imageView2"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:backgroundTint="#004C40"
-                android:text="Next"
-                app:cornerRadius="0dp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:textColor="@color/black"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Który obraz wyświetlić?"
-                android:textSize="25dp"
-                />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
                 android:layout_weight="1"
-                android:text=""
-                />
+                app:srcCompat="@drawable/question" />
 
-            <EditText
-                android:id="@+id/numer"
-                android:layout_width="56dp"
-                android:layout_height="wrap_content"
-                android:inputType="number"
-                android:textColor="@color/black"
-                android:textSize="25dp" />
+            <ImageView
+                android:id="@+id/imageView3"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                app:srcCompat="@drawable/question" />
+
+            <ImageView
+                android:id="@+id/imageView4"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                app:srcCompat="@drawable/question" />
+
+            <ImageView
+                android:id="@+id/imageView5"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_margin="9dp"
+                android:layout_weight="1"
+                app:srcCompat="@drawable/question" />
         </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:text="Wynik tego losowania: ?" />
 
-            <TextView
-                android:textColor="@color/black"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tło niebieskie?"
-                android:textSize="25dp"
-                />
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Wynik Gry: 0" />
 
-            <Switch
-                android:id="@+id/kolor"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-        </LinearLayout>
+        <Button
+            android:id="@+id/button2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:backgroundTint="#d2691e"
+            android:text="RESETUJ WYNIK" />
     </LinearLayout>
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text=""
-        />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/black"
-        android:background="#004C40"
-        android:text="Autor: 0000000000000"
-        />
+
 </LinearLayout>

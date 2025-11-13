@@ -1,101 +1,99 @@
 package com.example.zadania;
 
-import android.graphics.Color;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CompoundButton;
-import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Switch;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Random;
+
 
 public class MainActivity extends AppCompatActivity {
 
-    private ImageView zdj;
-    private Button prev;
-    private Button next;
-    private Switch kolor;
-    private EditText numer;
-    Integer numerZdj = 0;
-    int[] tabelaZdjecia = new int[]{R.drawable.kot1, R.drawable.kot2, R.drawable.kot3, R.drawable.kot4};
-    private LinearLayout tlo;
-
+    private Button buttonReset;
+    private Button buttonRzuc;
+    private TextView textViewWynik;
+    private TextView textViewWynikSuma;
+    private ImageView[] imagesView;
+    private int wartosciKosci[];
+    private int wynikRzutow = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        zdj = findViewById(R.id.zdj);
-        prev = findViewById(R.id.prev);
-        next = findViewById(R.id.next);
-        kolor = findViewById(R.id.kolor);
-        tlo = findViewById(R.id.main);
-        numer = findViewById(R.id.numer);
-
-        numer.addTextChangedListener(
-                new TextWatcher() {
-                    @Override
-                    public void afterTextChanged(Editable editable) {
-
-                    }
-
-                    @Override
-                    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-                    }
-
-                    @Override
-                    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                        if(!charSequence.toString().isEmpty()){
-                            numerZdj = Integer.parseInt(charSequence.toString());
-                            if(numerZdj > 0 && numerZdj < 5) zdj.setImageResource(tabelaZdjecia[numerZdj-1]);
-                        }
-                    }
-                }
-        );
-        next.setOnClickListener(
+        buttonReset = findViewById(R.id.button2);
+        buttonRzuc = findViewById(R.id.button);
+        textViewWynik = findViewById(R.id.textView);
+        textViewWynikSuma = findViewById(R.id.textView2);
+        imagesView = new ImageView[]{
+                findViewById(R.id.imageView),
+                findViewById(R.id.imageView2),
+                findViewById(R.id.imageView3),
+                findViewById(R.id.imageView4),
+                findViewById(R.id.imageView5)
+        };
+        int[] obrazyDoWyswietlenia = new int[]{
+                R.drawable.question,
+                R.drawable.k1,
+                R.drawable.k2,
+                R.drawable.k3,
+                R.drawable.k4,
+                R.drawable.k5,
+                R.drawable.k6
+        };
+        buttonRzuc.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        numerZdj++;
-                        if(numerZdj > 3){
-                            numerZdj = 0;
+                        losujKosci();
+                        for (int i = 0; i < wartosciKosci.length; i++) {
+                            imagesView[i].setImageResource(obrazyDoWyswietlenia[wartosciKosci[i]]);
                         }
-                        zdj.setImageResource(tabelaZdjecia[numerZdj]);
+                        int wynikRzutuKoscmi = wynikRzutu();
+                        textViewWynik.setText("Wynik tego losowania: " + wynikRzutuKoscmi);
+                        wynikRzutow += wynikRzutuKoscmi;
+                        textViewWynikSuma.setText("Wynik gry: " + wynikRzutow);
                     }
                 }
         );
-        prev.setOnClickListener(
+        buttonReset.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        numerZdj--;
-                        if(numerZdj < 0){
-                            numerZdj = 3;
+                        for (int i = 0; i < imagesView.length; i++) {
+                            imagesView[i].setImageResource(obrazyDoWyswietlenia[0]);
                         }
-                        zdj.setImageResource(tabelaZdjecia[numerZdj]);
+                        wynikRzutow = 0;
+                        textViewWynik.setText("Wynik tego losowania: ?");
+                        textViewWynikSuma.setText("Wynik gry: 0");
                     }
                 }
         );
-        kolor.setOnCheckedChangeListener(
-                new CompoundButton.OnCheckedChangeListener() {
-                    @Override
-                    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
-                        if(b) tlo.setBackgroundColor(Color.parseColor("#1565c0"));
-                        else tlo.setBackgroundColor(Color.parseColor("#00796B"));
-                    }
+    }
+    private int wynikRzutu(){
+        int suma = 0;
+        int licznik;
+        for(int i = 1; i<7; i++) {
+            licznik = 0;
+            for (int wartosckosci : wartosciKosci) {
+                if(wartosckosci == i) {
+                    licznik++;
                 }
-        );
+            }
+            if(licznik > 1){
+                suma += licznik * i;
+            }
+        }
+        return suma;
+    }
+    private void losujKosci(){
+        wartosciKosci = new int[5];
+        Random random = new Random();
+        for(int i = 0; i < wartosciKosci.length; i++){
+            wartosciKosci[i] = random.nextInt(6)+1;
+        }
     }
 }
